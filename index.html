@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container" id="formContainer">
+        <h2>Registration Form</h2>
+        <form id="registerForm">
+            <label for="fullname">Full Name</label>
+            <input type="text" id="fullname" name="fullname" placeholder="Enter your full name" required>
+
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="Enter your email" required>
+
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required>
+
+            <label for="gender">Gender</label>
+            <select id="gender" name="gender" required>
+                <option value="">--Select--</option>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+                <option value="other">Other</option>
+            </select>
+
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="Enter password" required>
+
+            <label for="confirm">Confirm Password</label>
+            <input type="password" id="confirm" name="confirm" placeholder="Re-enter password" required>
+
+            <input type="submit" value="Register">
+        </form>
+    </div>
+
+    <div class="thankyou" id="thankyouMessage" style="display: none;">
+        <h2>Thank You for Registering!</h2>
+        <p>Your details have been submitted successfully.</p>
+    </div>
+
+    <script>
+        const form = document.getElementById('registerForm');
+        const formContainer = document.getElementById('formContainer');
+        const thankyou = document.getElementById('thankyouMessage');
+
+        form.addEventListener('submit', function(event) {
+            event.preventDefault(); // Stop form from refreshing the page
+            formContainer.style.display = 'none';
+            thankyou.style.display = 'block';
+        });
+    </script>
+</body>
+</html>
